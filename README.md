@@ -152,6 +152,23 @@ Add an entry to `data/schemes.yaml` with `criteria` built from profile fields an
 `use: ap_welfare_standard` for the usual AP income/land/vehicle checks. Restart the app; the
 graph, retrieval index and UI pick it up. Then add labelled profiles to the eval set.
 
+## Roadmap
+
+Keeping up with new and changed schemes (the knowledge base is curated, so a scheme announced after
+the last review isn't matched until it is added):
+
+1. **Weekly new-scheme discovery** (next): a scheduled GitHub Action scans official sources
+   (AP government press releases, myscheme.gov.in, PIB) for schemes not in `data/schemes.yaml`,
+   has the LLM draft an entry (criteria, benefits, documents, steps, sources), and opens a pull
+   request for human review. Merging it redeploys the app.
+2. **Weekly change check**: the same job fetches each scheme's official page and opens an issue
+   when the page changed, so amounts and rules are re-verified.
+3. **"Not finding a scheme?" fallback** in the results: links to myscheme.gov.in and the AP
+   grievance helpline 1902.
+4. **"Recently announced" section** (optional): a live search restricted to official `.gov.in`
+   sites, shown separately and labelled as not yet verified.
+5. **"Last checked" date** on every scheme card.
+
 ## Limitations
 
 - Scheme rules and amounts change. Data was compiled from official portals and news coverage up to
